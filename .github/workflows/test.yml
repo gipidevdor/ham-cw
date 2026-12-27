@@ -31,6 +31,7 @@ jobs:
       - uses: shogo82148/actions-setup-perl@83c39f87ffa49f6751c40251b90515b889a87cea # v1
         with:
           perl-version: ${{ matrix.perl }}
+          distribution: ${{ startsWith(matrix.os, 'windows-') && 'strawberry' || 'default' }}
       - name: Install build prerequisite
         run: |
           cpanm --notest ExtUtils::MakeMaker 'Digest::SHA~5.96'
