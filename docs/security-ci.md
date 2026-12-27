@@ -20,6 +20,21 @@ check required in GitHub's branch protection settings.
 | zizmor 1.31.1 | Checks workflow permissions, expression injection, credential persistence and action pinning in offline mode. |
 | Perl::Critic security policies | Rejects string eval, two-argument open, bareword file handles and backtick shell execution in library, maintainer scripts, examples and Makefile.PL. |
 
+The [security interpreter build](../maint/build-security-perl.sh) verifies the
+Perl 5.44.0 archive and both upstream CVE-2026-15534 patches
+([countdown](https://github.com/Perl/perl5/commit/568e6fd238867bb9e99fa3f47cba3169009239e0)
+and [cache size](https://github.com/Perl/perl5/commit/54cf3d44cbbedd17d774e9a37921963e8fd5d0cb))
+with SHA-256, applies them without fuzz and runs the core and extension
+regex tests before installation. Dependency installation, metadata generation
+and both audits use that build. The artifact includes source hashes, test
+output and `perl -V`. The interpreter retains its version and the scanner
+continues to report the open Perl advisory.
+
+The installed audit adds versions found on disk to a temporary copy of the
+database inventory so that CPAN::Audit checks releases absent from its list.
+Tests cover affected and fixed releases, open ranges, missing interpreter
+versions and preservation of the original database.
+
 Before the declared-constraints scan, CPAN::Meta and Module::CPANfile convert
 the generated `MYMETA.json` prerequisites into a temporary `cpanfile`, the
 input format supported by `cpan-audit deps`. This preserves phase and relation
