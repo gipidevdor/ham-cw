@@ -66,6 +66,27 @@ advisory database versions appear in job logs. No `continue-on-error`,
 The existing malformed-WAV, resource-limit, I/O-failure and lifecycle tests
 remain in the ordinary test matrix.
 
+## Coverage database
+
+The author job sets `DEVEL_COVER_DB_FORMAT=JSON` for both writing and
+reading its fresh coverage database. This keeps coverage records out of
+the Sereal decoder even when Devel::Cover detects the optional codecs.
+Both codecs remain in the installed audit. This setting does not patch
+their bundled miniz code or change the coverage thresholds.
+
+## Public suffix updater, 2026-12-27
+
+The [pull request audit](https://github.com/gipidevdor/ham-cw/actions/runs/52156935156)
+reported six installed and thirty declared matches. Two installed matches
+concern the list updater in IO::Socket::SSL 2.099. The security job applies the
+[upstream patch](https://github.com/noxxi/p5-io-socket-ssl/commit/6e756466cd7005bcdb2e0e18eb140f33a2355c78)
+for CVE-2026-129891 and CVE-2026-129892 to the active CI installation.
+It verifies the patch and module hashes, checks HTTPS and rejection of an
+early data terminator offline on a staging copy, then verifies the module
+loaded by a fresh Perl process. The artifact includes the check output.
+A new release or unexpected source requires review. Version 2.099 still
+matches the database. Installed and declared findings remain blocking.
+
 ## Pipeline and update policy
 
 All actions are pinned to complete commit SHAs. Checkouts do not persist Git

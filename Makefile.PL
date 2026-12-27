@@ -86,6 +86,7 @@ WriteMakefile(
                     'Perl::Tidy'              => '20260826',
                     'Perl::Critic'            => 0,
                     'Devel::Cover'            => 0,
+                    'JSON::MaybeXS'           => 0,
                     'Test::Pod'               => '1.48',
                     'Test::CPAN::Meta'        => 0,
                     'CPAN::Meta'              => 0,

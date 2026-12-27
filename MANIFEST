@@ -94,6 +94,7 @@ maint/check-cli-install.pl
 maint/check-dist.pl
 maint/check-install.pl
 maint/coverage.pl
+maint/patch-security-ssl.sh
 maint/reception-corpus.pl
 maint/site.css
 t/00-load.t
