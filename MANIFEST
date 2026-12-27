@@ -88,11 +88,13 @@ maint/audit-dependencies.pl
 maint/benchmark-platforms.pl
 maint/benchmark.pl
 maint/build-corpus.pl
+maint/build-security-perl.sh
 maint/build-site.pl
 maint/check-cli-install.pl
 maint/check-dist.pl
 maint/check-install.pl
 maint/coverage.pl
+maint/patch-security-ssl.sh
 maint/reception-corpus.pl
 maint/site.css
 t/00-load.t

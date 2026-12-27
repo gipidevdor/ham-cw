@@ -20,6 +20,21 @@ check required in GitHub's branch protection settings.
 | zizmor 1.31.1 | Checks workflow permissions, expression injection, credential persistence and action pinning in offline mode. |
 | Perl::Critic security policies | Rejects string eval, two-argument open, bareword file handles and backtick shell execution in library, maintainer scripts, examples and Makefile.PL. |
 
+The [security interpreter build](../maint/build-security-perl.sh) verifies the
+Perl 5.44.0 archive and both upstream CVE-2026-15534 patches
+([countdown](https://github.com/Perl/perl5/commit/568e6fd238867bb9e99fa3f47cba3169009239e0)
+and [cache size](https://github.com/Perl/perl5/commit/54cf3d44cbbedd17d774e9a37921963e8fd5d0cb))
+with SHA-256, applies them without fuzz and runs the core and extension
+regex tests before installation. Dependency installation, metadata generation
+and both audits use that build. The artifact includes source hashes, test
+output and `perl -V`. The interpreter retains its version and the scanner
+continues to report the open Perl advisory.
+
+The installed audit adds versions found on disk to a temporary copy of the
+database inventory so that CPAN::Audit checks releases absent from its list.
+Tests cover affected and fixed releases, open ranges, missing interpreter
+versions and preservation of the original database.
+
 Before the declared-constraints scan, CPAN::Meta and Module::CPANfile convert
 the generated `MYMETA.json` prerequisites into a temporary `cpanfile`, the
 input format supported by `cpan-audit deps`. This preserves phase and relation
@@ -50,6 +65,27 @@ advisory database versions appear in job logs. No `continue-on-error`,
 `--exit-zero`, vulnerability exclusion file or secret allowlist is configured.
 The existing malformed-WAV, resource-limit, I/O-failure and lifecycle tests
 remain in the ordinary test matrix.
+
+## Coverage database
+
+The author job sets `DEVEL_COVER_DB_FORMAT=JSON` for both writing and
+reading its fresh coverage database. This keeps coverage records out of
+the Sereal decoder even when Devel::Cover detects the optional codecs.
+Both codecs remain in the installed audit. This setting does not patch
+their bundled miniz code or change the coverage thresholds.
+
+## Public suffix updater, 2026-12-27
+
+The [pull request audit](https://github.com/gipidevdor/ham-cw/actions/runs/52156935156)
+reported six installed and thirty declared matches. Two installed matches
+concern the list updater in IO::Socket::SSL 2.099. The security job applies the
+[upstream patch](https://github.com/noxxi/p5-io-socket-ssl/commit/6e756466cd7005bcdb2e0e18eb140f33a2355c78)
+for CVE-2026-129891 and CVE-2026-129892 to the active CI installation.
+It verifies the patch and module hashes, checks HTTPS and rejection of an
+early data terminator offline on a staging copy, then verifies the module
+loaded by a fresh Perl process. The artifact includes the check output.
+A new release or unexpected source requires review. Version 2.099 still
+matches the database. Installed and declared findings remain blocking.
 
 ## Pipeline and update policy
 

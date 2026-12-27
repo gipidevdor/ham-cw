@@ -27,7 +27,8 @@ for scope, exact runs and source hashes.
 
 ## Start here
 
-Run from a checkout without installing:
+Run from a checkout with Storable 3.41 and Encode 3.12 or later.
+On older Perls, run `cpanm --installdeps .` first.
 
 ```sh
 perl -Ilib bin/ham-cw encode "CQ TEST"
@@ -40,6 +41,7 @@ These commands convert `CQ TEST` to Morse and back. Spaces separate letters;
 To install from a checkout or extracted distribution:
 
 ```sh
+cpanm --installdeps .
 perl Makefile.PL
 make
 make test
