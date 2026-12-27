@@ -43,9 +43,12 @@ JSON::PP, Text::Wrap and Math::BigInt, plus strict/warnings and Perl itself.
 Math::BigInt is loaded only for large MIDI boundary products that require
 exact arithmetic before division.
 File::Temp provides safe replacement output and bounded seekable WAV stdin.
-Test::More is a test requirement. Corpus hash verification also requires
-Digest::SHA 5.96 or later for tests, excluding its historical CVE-2016-1238
-range; older Perls may need that test module upgraded separately.
+Storable 3.41 and Encode 3.12 are the runtime minima. The tests require
+Cwd 3.65 (PathTools) and Test::More. Older Perls may need CPAN upgrades
+for these core modules. The site builder requires URI 5.36 or later.
+Corpus hash verification also requires Digest::SHA 5.96 or later for tests,
+excluding its historical CVE-2016-1238 range; older Perls may need that
+test module upgraded separately.
 ExtUtils::MakeMaker 7.22 or later and core ExtUtils::Manifest are required at
 configure time. Installation selects module paths from MANIFEST, excluding
 local backups and unlisted scratch files. MakeMaker installs

@@ -18,6 +18,7 @@ Run commands from the repository root. Ordinary tests need the prerequisites
 listed by `Makefile.PL`; they can run without PDL:
 
 ```sh
+cpanm --installdeps .
 perl Makefile.PL
 make
 make test

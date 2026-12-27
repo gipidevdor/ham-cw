@@ -25,8 +25,13 @@ jobs:
           perl-version: '5.44'
       - name: Install full dependency set and current advisory database
         run: |
+          # Upgrade bundled and transitive modules before resolving author tools.
+          cpanm --notest 'CPAN::Meta::YAML~0.021' 'File::Path~2.21' 'Module::Load~0.40' 'Net::FTP~3.17'
           cpanm --notest --installdeps --with-develop --with-recommends .
           cpanm --notest CPAN::Audit CPANSA::DB Module::CPANfile PPI PDL 'Pod::Man~v6.1.1'
+          cpanm --notest 'JSON::XS~4.05' 'YAML::Tiny~1.77'
+          perl -e 'use CPAN::Meta::YAML 0.021 (); use File::Path 2.21 (); use Module::Load 0.40 (); use Net::FTP 3.17 ();'
+          perl -e 'use JSON::XS 4.05 (); use YAML::Tiny 1.77 ();'
           perl Makefile.PL
           make
       - name: Record scanner, backend and database versions
