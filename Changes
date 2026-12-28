@@ -1,0 +1,32 @@
+Revision history for Ham-CW
+
+0.001  2026-10-25
+    - Initial release for ITU-R M.1677-1 Morse symbols and operational signals.
+    - Control Farnsworth timing and produce timed or sample-based events.
+    - Generate tones, PCM WAV audio and standard MIDI files.
+    - Use library and command-line interfaces for files, bytes and sample streams.
+    - Audio reception is experimental, with multichannel decoding and mark SNR.
+    - Include structured errors, diagnostics, POD references and runnable examples.
+    - Require Perl 5.20 or later; PDL is an optional numerical backend.
+    - Publish complete POD and Markdown docs in a Perl-themed GitHub Pages site.
+    - Add isolated peak-RSS benchmarks alongside CPU and wall timings.
+    - Keep benchmark fallback reporting valid when optional PDL cannot load.
+    - Reduce receiver CPU and memory with complex Goertzel acquisition,
+      packed PDL windows, inner products and bounded projection batches.
+    - Round event conversions with integer remainders, including exact halves
+      and large cumulative boundaries.
+    - Let internal reception decoding inherit the configured frame budget.
+    - Enforce MIDI byte limits against the complete encoded file size.
+    - Add original weekly/manual portability checks for intermediate Perl
+      versions, FreeBSD, Solaris and Cygwin, including installed CLI tests.
+    - Group routine Dependabot Action updates into one weekly pull request,
+      group security updates separately, and refresh Pages deployment.
+    - Reduce Perl synthesis work per sample without changing generated samples
+      or WAV bytes; retain arbitrary block sizes and absolute phase.
+    - Preserve exact MIDI boundary rounding for large sampled durations,
+      including short notes after long silence, using core Math::BigInt.
+    - Reject references in scalar string options and event states.
+    - Cache validated shared payload subtrees while retaining cycle/depth checks.
+    - Install only manifest-listed modules, excluding local backups and scratch files.
+    - Refresh current-edition README, verification, platform measurements and
+      dependency-audit evidence on 2026-11-07; archive superseded result records.
