@@ -32,7 +32,7 @@ jobs:
           cpanm_script=$(command -v cpanm)
           perl "$cpanm_script" --version
           # Upgrade bundled and transitive modules before resolving author tools.
-          perl "$cpanm_script" --notest 'CPAN::Meta::YAML~0.021' 'File::Path~2.21' 'Module::Load~0.40' 'Net::FTP~3.17'
+          perl "$cpanm_script" --notest 'CPAN::Meta::YAML~0.021' 'File::Path~2.21' 'Module::Load~0.40' 'Net::FTP~3.17' 'IO::Socket::SSL~2.100'
           perl "$cpanm_script" --notest --installdeps --with-develop --with-recommends .
           perl "$cpanm_script" --notest CPAN::Audit CPANSA::DB Module::CPANfile PPI PDL 'Pod::Man~v6.1.1'
           perl "$cpanm_script" --notest 'JSON::XS~4.05' 'YAML::Tiny~1.77'
@@ -40,13 +40,9 @@ jobs:
           perl -e 'use JSON::XS 4.05 (); use YAML::Tiny 1.77 ();'
           perl Makefile.PL
           make
-      - name: Apply and test the upstream PublicSuffix security fixes
+      - name: Verify IO::Socket::SSL and test the PublicSuffix security fixes
         shell: bash
-        run: |
-          curl --fail --location --retry 3 --connect-timeout 30 --max-time 120 \
-            --output "$RUNNER_TEMP/public-suffix.patch" \
-            https://github.com/noxxi/p5-io-socket-ssl/commit/6e756466cd7005bcdb2e0e18eb140f33a2355c78.patch
-          sh maint/patch-security-ssl.sh "$RUNNER_TEMP/public-suffix.patch" 2>&1 | tee "$RUNNER_TEMP/security-perl/ssl-verification.txt"
+        run: sh maint/verify-security-ssl.sh 2>&1 | tee "$RUNNER_TEMP/security-perl/ssl-verification.txt"
       - name: Record scanner, backend and database versions
         if: ${{ !cancelled() }}
         run: |
