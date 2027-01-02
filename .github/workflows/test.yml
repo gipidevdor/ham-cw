@@ -28,7 +28,7 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with:
           persist-credentials: false
-      - uses: shogo82148/actions-setup-perl@83c39f87ffa49f6751c40251b90515b889a87cea # v1
+      - uses: shogo82148/actions-setup-perl@ca898c3272e23ee4430ca3582bc0ef537098ab77 # v1
         with:
           perl-version: ${{ matrix.perl }}
           distribution: ${{ startsWith(matrix.os, 'windows-') && 'strawberry' || 'default' }}
@@ -68,7 +68,7 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with:
           persist-credentials: false
-      - uses: shogo82148/actions-setup-perl@83c39f87ffa49f6751c40251b90515b889a87cea # v1
+      - uses: shogo82148/actions-setup-perl@ca898c3272e23ee4430ca3582bc0ef537098ab77 # v1
         with:
           perl-version: ${{ matrix.perl }}
           distribution: ${{ startsWith(matrix.os, 'windows-') && 'strawberry' || 'default' }}
@@ -105,7 +105,7 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with:
           persist-credentials: false
-      - uses: shogo82148/actions-setup-perl@83c39f87ffa49f6751c40251b90515b889a87cea # v1
+      - uses: shogo82148/actions-setup-perl@ca898c3272e23ee4430ca3582bc0ef537098ab77 # v1
         with:
           perl-version: '5.40'
           install-modules: |
